@@ -1,0 +1,4 @@
+apiVersion: v2
+name: dbi
+description: LAN-only game dump server for DBI
+version: 0.1.0
