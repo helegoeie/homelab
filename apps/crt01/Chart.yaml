@@ -1,0 +1,6 @@
+apiVersion: v2
+name: crt01
+description: crt01, a phone remote that plays Plex on the Pi 1 CRT, with episodes converted ahead of time
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

@@ -1,0 +1,19 @@
+# One pod: the phone remote, the HLS proxy and one ffmpeg worker. LAN and Tailscale only (ingress-nginx).
+image:
+  repository: forgejo.barrows.helegoeie.dev/helegoeie/crt01
+  pullPolicy: Always
+  tag: "v0.1.0"
+existingSecret: crt01-secrets
+host: crt01.barrows.helegoeie.dev
+plexUrl: http://plex.media.svc.cluster.local:32400
+kodiUrl: http://192.168.1.207:8080   # the Pi 1 on the CRT
+cacheGb: 15
+prefetch: 3
+liveKbps: 2000
+resources:
+  requests: { cpu: 50m, memory: 192Mi }
+  limits: { cpu: "6", memory: 2Gi }
+persistence:
+  storageClass: longhorn
+  size: 20Gi
+scratchSize: 40Gi   # source downloads, node disk

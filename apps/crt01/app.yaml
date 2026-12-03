@@ -1,0 +1,6 @@
+# Pre-create the credentials (one-time, out of git):
+#   kubectl create namespace crt01
+#   kubectl create secret generic crt01-secrets -n crt01 \
+#     --from-literal=plex-token='<Plex token>' \
+#     --from-literal=kodi-password='<Kodi web server password on the Pi>'
+namespace: crt01
