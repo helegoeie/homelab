@@ -5,6 +5,10 @@ metadata:
   namespace: {{ .Release.Namespace }}
   labels:
     {{- include "books.labels" . | nindent 4 }}
+    # Excluded from the nightly R2 backup: ~10 GB of raw slskd downloads would
+    # blow the 10 GB free tier on its own.
+    recurring-job-source.longhorn.io: enabled
+    recurring-job-group.longhorn.io/no-backup: enabled
 spec:
   accessModes: ["ReadWriteOnce"]
   storageClassName: {{ .Values.persistence.storageClass }}
