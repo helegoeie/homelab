@@ -12,6 +12,11 @@ spec:
   instances: 1
   primaryUpdateStrategy: unsupervised
   enableSuperuserAccess: true
+  # Labels for the data PVC: opt-in to the Longhorn R2 backup (on top of Barman).
+  inheritedMetadata:
+    labels:
+      recurring-job-source.longhorn.io: enabled
+      recurring-job-group.longhorn.io/backup: enabled
   storage:
     size: 10Gi
     storageClass: longhorn

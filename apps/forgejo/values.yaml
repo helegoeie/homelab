@@ -55,6 +55,12 @@ gitea:
   ingress:
     enabled: false
 
+  persistence:
+    labels:
+      # Opt-in to the nightly R2 backup (apps/longhorn/templates/recurring-job-backup.yaml).
+      recurring-job-source.longhorn.io: enabled
+      recurring-job-group.longhorn.io/backup: enabled
+
   postgresql:
     enabled: false
 

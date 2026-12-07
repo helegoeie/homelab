@@ -14,6 +14,9 @@ redis:
     existingSecret: redis-secret
     existingSecretPasswordKey: password
   master:
+    # In the nightly R2 backup via a label set on the Longhorn volume itself
+    # (recurring-job-group.longhorn.io/backup): PVC labels here would change the
+    # StatefulSet volumeClaimTemplates, which Kubernetes refuses to update.
     persistence:
       enabled: true
       storageClass: longhorn

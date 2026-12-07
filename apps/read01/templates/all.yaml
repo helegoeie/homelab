@@ -1,6 +1,11 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
-metadata: { name: read01-data }
+metadata:
+  name: read01-data
+  labels:
+    # Opt-in to the nightly R2 backup (apps/longhorn/templates/recurring-job-backup.yaml).
+    recurring-job-source.longhorn.io: enabled
+    recurring-job-group.longhorn.io/backup: enabled
 spec:
   accessModes: ["ReadWriteOnce"]
   storageClassName: {{ .Values.persistence.storageClass }}

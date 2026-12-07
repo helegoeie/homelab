@@ -3,10 +3,6 @@ kind: PersistentVolumeClaim
 metadata:
   name: plex-config
   namespace: media
-  labels:
-    # Excluded from the nightly R2 backup (too big or regenerable).
-    recurring-job-source.longhorn.io: enabled
-    recurring-job-group.longhorn.io/no-backup: enabled
 spec:
   storageClassName: longhorn
   accessModes:
