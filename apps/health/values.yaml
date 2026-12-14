@@ -1,7 +1,7 @@
 # One small pod on a stock Bun image; the code in files/ is mounted from a ConfigMap.
 # Reachable only through the cloudflared tunnel; the app itself checks bearer tokens
 # (a phone Shortcut cannot sign in through Cloudflare Access).
-image: oven/bun:1.4.4-slim
+image: oven/bun:1.4.5-slim@sha256:b780593f3e10918cbdaec3d5a08d52224b9198069a65eb47812085c2ec007643
 existingSecret: health-secrets
 persistence:
   storageClass: longhorn

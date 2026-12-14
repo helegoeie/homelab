@@ -5,7 +5,7 @@ app-template:
         main:
           image:
             repository: lscr.io/linuxserver/plex
-            tag: latest@sha256:1f6f97d76e7bdb013789e94c838f2d9133b01ee4b2d4194148e492c4e4f12d90
+            tag: latest@sha256:45555824a9d1559dea24d68a41fa2feed4dfccd584a87314530add33585451ea
           env:
             TZ: Europe/Amsterdam
             PUID: "1000"
