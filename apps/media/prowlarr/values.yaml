@@ -5,7 +5,7 @@ app-template:
         main:
           image:
             repository: lscr.io/linuxserver/prowlarr
-            tag: latest@sha256:c96b56d94d116a9f4de94bc23d3381689492e6c3cfb7435320e8d982e406f99a
+            tag: latest@sha256:425932f2e287921add8ce5378730de5120e4375f697006d948f1cd6abc209f67
           env:
             TZ: Europe/Amsterdam
             PUID: "1000"
