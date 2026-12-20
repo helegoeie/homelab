@@ -1,7 +1,7 @@
 image:
   repository: forgejo.barrows.helegoeie.dev/helegoeie/hub01
   pullPolicy: Always
-  tag: "v0.1.0"
+  tag: "v0.1.1"
 existingSecret: hub01-secrets
 # Not secrets. Fill in the AUD tag of the Access app "hub01"; empty means 401 everywhere.
 cloudflareAccess:
