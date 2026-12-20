@@ -4,7 +4,7 @@ replicaCount: 1
 
 image:
   repository: ollama/ollama
-  tag: "0.3.14"
+  tag: "0.40.25"
   pullPolicy: IfNotPresent
 
 # Pulled once via a postStart hook and cached on the persistent volume, so
