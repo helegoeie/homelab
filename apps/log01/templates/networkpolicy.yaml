@@ -18,6 +18,10 @@ spec:
         - namespaceSelector:
             matchLabels:
               kubernetes.io/metadata.name: cloudflared
+        # hub01 reads this app (front page).
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: hub01
       ports:
         - port: 80
           protocol: TCP

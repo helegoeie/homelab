@@ -38,6 +38,8 @@ spec:
             - { name: CLAUDE_MODEL, value: {{ .Values.claude.model | quote }} }
             - name: ALLOWED_EMAILS
               valueFrom: { secretKeyRef: { name: {{ .Values.claude.existingSecret }}, key: allowed-emails } }
+            - name: HUB_TOKEN
+              valueFrom: { secretKeyRef: { name: {{ .Values.claude.existingSecret }}, key: hub-token, optional: true } }
             - name: CLAUDE_CODE_OAUTH_TOKEN
               valueFrom: { secretKeyRef: { name: {{ .Values.claude.existingSecret }}, key: claude-oauth-token } }
           ports: [{ name: http, containerPort: 3000 }]
@@ -73,5 +75,8 @@ spec:
   podSelector: {}
   policyTypes: ["Ingress"]
   ingress:
-    - from: [{ namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: cloudflared } } }]
+    - from:
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: cloudflared } }
+        # hub01 asks for the newest book (GET /api/latest, token).
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: hub01 } }
       ports: [{ port: 3000, protocol: TCP }]

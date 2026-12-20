@@ -1,0 +1,75 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: hub01 }
+---
+# Read only: no create, update, delete, and no secrets (ISC-18).
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: { name: hub01-read }
+rules:
+  - { apiGroups: ["apps"], resources: ["deployments", "statefulsets"], verbs: ["list"] }
+  - { apiGroups: ["argoproj.io"], resources: ["applications"], verbs: ["list"] }
+  - { apiGroups: ["longhorn.io"], resources: ["nodes", "volumes", "backupvolumes"], verbs: ["list"] }
+  - { apiGroups: ["postgresql.cnpg.io"], resources: ["backups"], verbs: ["list"] }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: { name: hub01-read }
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: hub01-read }
+subjects: [{ kind: ServiceAccount, name: hub01, namespace: {{ .Release.Namespace }} }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: hub01 }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app.kubernetes.io/name: hub01 } }
+  template:
+    metadata: { labels: { app.kubernetes.io/name: hub01 } }
+    spec:
+      serviceAccountName: hub01
+      securityContext: { seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: hub01
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            - { name: NODE_ENV, value: production }
+            - { name: CF_ACCESS_TEAM_DOMAIN, value: {{ .Values.cloudflareAccess.teamDomain | quote }} }
+            - { name: CF_ACCESS_AUD, value: {{ .Values.cloudflareAccess.aud | quote }} }
+            - { name: BACKUP_SKIP, value: {{ .Values.backupSkip | quote }} }
+            - { name: LOG01_URL, value: "http://log01.log01.svc.cluster.local" }
+            - { name: VID01_URL, value: "http://vid01.vid01.svc.cluster.local" }
+            - { name: READ01_URL, value: "http://read01.read01.svc.cluster.local" }
+            - { name: ALLOWED_EMAILS, valueFrom: { secretKeyRef: { name: {{ .Values.existingSecret }}, key: allowed-emails } } }
+            - { name: CALENDAR_ICS_URL, valueFrom: { secretKeyRef: { name: {{ .Values.existingSecret }}, key: calendar-url, optional: true } } }
+            - { name: LOG01_TOKEN, valueFrom: { secretKeyRef: { name: {{ .Values.existingSecret }}, key: log01-token, optional: true } } }
+            - { name: READ01_TOKEN, valueFrom: { secretKeyRef: { name: {{ .Values.existingSecret }}, key: read01-token } } }
+          ports: [{ name: http, containerPort: 3000 }]
+          livenessProbe: { httpGet: { path: /health, port: http }, periodSeconds: 30 }
+          readinessProbe: { httpGet: { path: /health, port: http }, periodSeconds: 10 }
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: hub01 }
+spec:
+  selector: { app.kubernetes.io/name: hub01 }
+  ports: [{ name: http, port: 80, targetPort: http }]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: allow-cloudflared }
+spec:
+  podSelector: {}
+  policyTypes: ["Ingress"]
+  ingress:
+    - from: [{ namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: cloudflared } } }]
+      ports: [{ port: 3000, protocol: TCP }]

@@ -1,0 +1,14 @@
+image:
+  repository: forgejo.barrows.helegoeie.dev/helegoeie/hub01
+  pullPolicy: Always
+  tag: "v0.1.0"
+existingSecret: hub01-secrets
+# Not secrets. Fill in the AUD tag of the Access app "hub01"; empty means 401 everywhere.
+cloudflareAccess:
+  teamDomain: small-darkness-167b.cloudflareaccess.com
+  aud: "7e97f045f16c981ff99d3fbe7b3ad6dd053f48c1da3aafbbf211a26ceda14572"
+# Volumes left out of the backup on purpose: "namespace/claim,namespace/claim".
+backupSkip: ""
+resources:
+  requests: { cpu: 10m, memory: 64Mi }
+  limits: { cpu: 500m, memory: 256Mi }

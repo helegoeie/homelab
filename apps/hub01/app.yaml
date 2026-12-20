@@ -1,0 +1,6 @@
+# Pre-create the secret (one-time, out of git). read01-token equals HUB_TOKEN in read01-secrets.
+#   kubectl create namespace hub01
+#   kubectl create secret generic hub01-secrets -n hub01 \
+#     --from-literal=calendar-url='<secret iCal address>' --from-literal=log01-token='<l01r_ token>' \
+#     --from-literal=read01-token="$(openssl rand -hex 32)" --from-literal=allowed-emails='<your Access email>'
+namespace: hub01
