@@ -1,6 +1,6 @@
 dependencies:
 - name: minecraft
   repository: https://itzg.github.io/minecraft-server-charts/
-  version: 5.2.0
-digest: sha256:422fe60f9a244207cfebd8746b004aff5641009d5ff2a5a5f01cab1b9b83ff6d
-generated: "2026-09-19T12:09:21.581313425Z"
+  version: 5.4.2
+digest: sha256:0dab3bc6aab712cf0d95efbd7378f6f24e5233b3414863468c43bf670072fa94
+generated: "2026-12-28T14:05:24.484899593Z"
