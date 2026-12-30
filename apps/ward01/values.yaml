@@ -9,7 +9,7 @@ claude:
 # Not secrets. The AUD tag of the Access app "ward01"; empty means 401 everywhere.
 cloudflareAccess:
   teamDomain: small-darkness-167b.cloudflareaccess.com
-  aud: ""
+  aud: "29bfbe62755a2e26391ed5c0055058f9ce76e33a69583a78e6b611cef7f1857c"
 resources:
   requests: { cpu: 20m, memory: 128Mi }
   # Up to five Claude processes run at once while example photos are looked up.

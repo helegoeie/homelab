@@ -20,6 +20,7 @@ An app has up to two hostnames:
 | log01  | Workout and food log                           | [log01](https://log01.barrows.helegoeie.dev) | [log01](https://log01.helegoeie.dev) |
 | vid01  | YouTube subscriptions without the algorithm    | [vid01](https://vid01.barrows.helegoeie.dev) | [vid01](https://vid01.helegoeie.dev) |
 | read01 | Videos rewritten as EPUBs                      |          | [read01](https://read01.helegoeie.dev) |
+| ward01 | Which clothes to buy next                      |          | [ward01](https://ward01.helegoeie.dev) |
 | book01 | Book library, filled by ISBN scan (`apps/books`) | [book01](https://book01.barrows.helegoeie.dev) | [book01](https://book01.helegoeie.dev) |
 | alb01  | Weekly album club (`apps/albums`)              |          | [alb01](https://alb01.helegoeie.dev) |
 | crt01  | Phone remote that plays Plex on a CRT          | [crt01](https://crt01.barrows.helegoeie.dev) |        |

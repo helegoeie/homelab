@@ -45,6 +45,10 @@ ingress:
   # hub01 is behind Cloudflare Access (the Access JWT is its login).
   - hostname: hub01.helegoeie.dev
     service: http://hub01.hub01.svc.cluster.local:80
+  # ward01 is behind Cloudflare Access (the Access JWT is its login).
+  - hostname: ward01.helegoeie.dev
+    service: http://ward01.ward01.svc.cluster.local:80
+
   # health takes bearer tokens in the app itself (a phone Shortcut cannot do Access login).
   - hostname: health.helegoeie.dev
     service: http://health.health.svc.cluster.local:80
