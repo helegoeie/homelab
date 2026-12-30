@@ -1,0 +1,5 @@
+# Pre-create the secret (one-time, out of git). The Claude token comes from `claude setup-token`:
+#   kubectl create namespace ward01
+#   kubectl create secret generic ward01-secrets -n ward01 --from-literal=claude-oauth-token='<token>' \
+#     --from-literal=allowed-emails='<your Access email>'
+namespace: ward01

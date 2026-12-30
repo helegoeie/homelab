@@ -30,7 +30,7 @@ code except the small `health` service (`apps/health/files/`). Node provisioning
 - All Ingress resources use `cert-manager.io/cluster-issuer: letsencrypt` (DNS01 via Cloudflare).
 - Public hostnames sit behind Cloudflare Access; create the Access app before adding the tunnel
   entry. The exception is `health`, which checks its own bearer tokens.
-- The source of the self-built apps (log01, vid01, alb01, book01, read01, hub01, crt01) lives in
+- The source of the self-built apps (log01, vid01, alb01, book01, read01, hub01, ward01, crt01) lives in
   separate repos; Forgejo Actions builds the images. This repo only holds their charts.
 
 ## Key conventions
