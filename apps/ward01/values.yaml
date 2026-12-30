@@ -3,7 +3,7 @@
 image:
   repository: forgejo.barrows.helegoeie.dev/helegoeie/ward01
   pullPolicy: Always
-  tag: "v0.3.1"
+  tag: "v0.4.0"
 claude:
   existingSecret: ward01-secrets
 # Not secrets. The AUD tag of the Access app "ward01"; empty means 401 everywhere.
