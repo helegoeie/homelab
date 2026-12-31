@@ -2,7 +2,7 @@
 image:
   repository: forgejo.barrows.helegoeie.dev/helegoeie/post01
   pullPolicy: Always
-  tag: "v0.3.0"
+  tag: "v0.4.0"
 existingSecret: post01-secrets
 claude:
   model: sonnet
