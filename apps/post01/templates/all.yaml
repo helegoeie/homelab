@@ -36,6 +36,9 @@ spec:
             {{- range $name, $key := dict "TELEGRAM_BOT_TOKEN" "telegram-bot-token" "MAIL_ADDRESS" "mail-address" "MAIL_NAME" "mail-name" "MAIL_PASSWORD" "mail-password" "CALENDAR_ICS_URL" "calendar-url" "CLAUDE_CODE_OAUTH_TOKEN" "claude-oauth-token" }}
             - { name: {{ $name }}, valueFrom: { secretKeyRef: { name: {{ $.Values.existingSecret }}, key: {{ $key }} } } }
             {{- end }}
+            # Set by google-access.ts. Until then it reads the calendar and changes nothing.
+            - { name: GOOGLE_KEY, valueFrom: { secretKeyRef: { name: {{ .Values.existingSecret }}, key: google-key, optional: true } } }
+            - { name: GOOGLE_CALENDAR, valueFrom: { secretKeyRef: { name: {{ .Values.existingSecret }}, key: google-calendar, optional: true } } }
           ports: [{ name: http, containerPort: 3000 }]
           livenessProbe: { httpGet: { path: /, port: http }, periodSeconds: 30, failureThreshold: 4 }
           readinessProbe: { httpGet: { path: /, port: http }, periodSeconds: 10 }
