@@ -1,0 +1,14 @@
+# One pod, SQLite on a RWO Longhorn volume. It is reachable from nowhere: it polls Telegram.
+image:
+  repository: forgejo.barrows.helegoeie.dev/helegoeie/post01
+  pullPolicy: Always
+  tag: "v0.1.0"
+existingSecret: post01-secrets
+claude:
+  model: sonnet
+resources:
+  requests: { cpu: 20m, memory: 128Mi }
+  limits: { cpu: "1", memory: 1Gi }
+persistence:
+  storageClass: longhorn
+  size: 1Gi

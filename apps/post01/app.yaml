@@ -1,0 +1,5 @@
+# Pre-create the secret (one-time, out of git), from the post01 repo with its .env filled in by setup.ts:
+#   bun cluster-secret.ts
+# Pair it once with the code it prints:  kubectl logs -n post01 deploy/post01
+# Only one post01 may run at a time: stop a local one first.
+namespace: post01
